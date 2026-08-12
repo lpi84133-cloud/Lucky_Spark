@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Lucky Spark (Android)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "R58M42GVFPN",
+      "program": "lib/main.dart",
+      "flutterMode": "debug"
+    }
+  ]
+}
