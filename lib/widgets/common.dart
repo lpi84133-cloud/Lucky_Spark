@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
 import '../core/audio.dart';
@@ -117,17 +115,14 @@ class ScreenHeader extends StatelessWidget {
   }
 }
 
-/// Round player avatar that falls back to a neon placeholder.
+/// Round player avatar — always shows the neon placeholder icon.
 class AvatarCircle extends StatelessWidget {
-  const AvatarCircle({super.key, required this.size, this.path});
+  const AvatarCircle({super.key, required this.size});
 
   final double size;
-  final String? path;
 
   @override
   Widget build(BuildContext context) {
-    final file = path == null ? null : File(path!);
-    final hasImage = file != null && file.existsSync();
     return Container(
       width: size,
       height: size,
@@ -146,11 +141,9 @@ class AvatarCircle extends StatelessWidget {
       ),
       padding: const EdgeInsets.all(3),
       child: ClipOval(
-        child: hasImage
-            ? Image.file(file, fit: BoxFit.cover, width: size, height: size)
-            : Container(
+        child: Container(
                 color: LsColors.bgPanel,
-                child: Icon(Icons.person,
+                child: Icon(Icons.person_rounded,
                     color: Colors.white70, size: size * 0.55),
               ),
       ),

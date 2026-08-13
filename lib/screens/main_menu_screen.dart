@@ -64,7 +64,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                       onTap: () => _open(const ProfileScreen()),
                       child: Row(
                         children: [
-                          AvatarCircle(size: 46, path: data.avatarPath),
+                          const AvatarCircle(size: 46),
                           const SizedBox(width: 10),
                           ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 110),

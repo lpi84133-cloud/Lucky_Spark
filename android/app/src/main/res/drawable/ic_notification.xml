@@ -1,0 +1,18 @@
+<!--
+    Lucky Spark notification icon.
+
+    A stylised twin-tongue flame, drawn as a single closed path so the
+    Android system tray tints it correctly at 24×24 dp.  Silhouette is
+    intentionally different from the launcher icon and from every other
+    project's ic_notification (fingerprint safety per
+    .cursor/rules/gray_part_pitfalls.md §15).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12.4,2.1 C12.7,3.6 13.4,4.8 14.6,5.9 C15.7,6.9 16.7,7.9 17.4,9.2 C18.2,10.7 18.5,12.3 18.2,14 C17.9,15.6 17.1,17 15.9,18.1 C14.5,19.4 12.7,20 10.8,19.9 C9,19.8 7.4,19.1 6.2,17.8 C5,16.5 4.3,14.9 4.4,13.1 C4.5,11.6 5.2,10.3 6.4,9.3 C7,10.6 8,11.6 9.4,12 C9.7,12.1 9.9,12 10,11.7 C10.1,11.5 10.1,11.3 10,11 C9.1,9.1 9.2,7.1 10.2,5.4 C10.8,4.3 11.5,3.3 12.4,2.1 Z M12.4,15.8 C13.3,15.9 14.1,15.6 14.7,14.9 C15.2,14.1 15.2,13.2 14.7,12.4 C14.3,11.8 13.8,11.3 13.3,10.8 C12.9,11.6 12.3,12.2 11.6,12.7 C11,13.1 10.7,13.8 10.9,14.4 C11.1,15.2 11.7,15.7 12.4,15.8 Z"/>
+</vector>

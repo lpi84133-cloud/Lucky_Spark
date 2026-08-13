@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "612431254869",
+    "project_id": "lucky-spark",
+    "storage_bucket": "lucky-spark.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612431254869:android:8fe817f1b1d6a25287cbdc",
+        "android_client_info": {
+          "package_name": "com.luckyspark.luckysparkgame"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-JTLx1h1Z3hnjE8iQ4kD4CAEsf8YsX3o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

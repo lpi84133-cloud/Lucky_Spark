@@ -57,10 +57,9 @@ financial account details, government-issued identification numbers, or
 biometric data.</p>
 
 <h2>Information Stored On Your Device</h2>
-<p>Your game progress, settings, player name and the optional profile photo you
-choose from your gallery or camera are stored locally on your device only. They
-are not uploaded to us or to any third party. Removing the photo in the app, or
-uninstalling the application, deletes this data from the device.</p>
+<p>Your game progress, settings and player name are stored locally on your
+device only. They are not uploaded to us or to any third party. Uninstalling
+the application deletes this data from the device.</p>
 
 <h2>How We Use Information</h2>
 <ul>
@@ -159,11 +158,6 @@ extra collision.</p>
 <h2>Does the game need an internet connection?</h2>
 <p>No. The whole game runs offline. A connection is only used to open the
 latest version of these information pages.</p>
-
-<h2>How do I change my profile photo?</h2>
-<p>Open the profile from the top-left of the main menu, tap the camera badge on
-the avatar and choose "Take a photo" or "Choose from gallery". The photo stays
-on your device and can be removed at any time.</p>
 
 <h2>How can I delete my data?</h2>
 <p>Use "Reset progress" in Settings to erase your local progress, or uninstall

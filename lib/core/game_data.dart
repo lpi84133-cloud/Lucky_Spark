@@ -88,7 +88,6 @@ class GameData extends ChangeNotifier {
 
   // ---- Profile ----
   String playerName = 'Player';
-  String? avatarPath;
 
   // ---- Cosmetics ----
   int selectedSkin = 0;
@@ -253,7 +252,6 @@ class GameData extends ChangeNotifier {
     soundOn = _prefs.getBool('soundOn') ?? true;
     musicOn = _prefs.getBool('musicOn') ?? true;
     playerName = _prefs.getString('playerName') ?? 'Player';
-    avatarPath = _prefs.getString('avatarPath');
     selectedSkin = _prefs.getInt('selectedSkin') ?? 0;
     unlockedSkins =
         (_prefs.getStringList('unlockedSkins') ?? ['0']).map(int.parse).toSet();
@@ -276,11 +274,6 @@ class GameData extends ChangeNotifier {
     await _prefs.setBool('soundOn', soundOn);
     await _prefs.setBool('musicOn', musicOn);
     await _prefs.setString('playerName', playerName);
-    if (avatarPath != null) {
-      await _prefs.setString('avatarPath', avatarPath!);
-    } else {
-      await _prefs.remove('avatarPath');
-    }
     await _prefs.setInt('selectedSkin', selectedSkin);
     await _prefs.setStringList(
         'unlockedSkins', unlockedSkins.map((e) => e.toString()).toList());
@@ -349,12 +342,6 @@ class GameData extends ChangeNotifier {
 
   void setPlayerName(String v) {
     playerName = v.trim().isEmpty ? 'Player' : v.trim();
-    _save();
-    notifyListeners();
-  }
-
-  void setAvatar(String? path) {
-    avatarPath = path;
     _save();
     notifyListeners();
   }

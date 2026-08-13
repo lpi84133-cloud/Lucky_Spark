@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../cfg/spark_hub.dart';
 import '../core/theme.dart';
 import '../widgets/common.dart';
 import 'offline_pages.dart';
@@ -28,8 +29,8 @@ class _InfoScreenState extends State<InfoScreen> {
   Timer? _timeout;
 
   String get _url => widget.page == InfoPage.privacy
-      ? 'https://luckysparrk.com/privacy-policy.html'
-      : 'https://luckysparrk.com/support.html';
+      ? LsHub.privacyUrl
+      : LsHub.supportUrl;
 
   String get _title =>
       widget.page == InfoPage.privacy ? 'Privacy Policy' : 'Support';
