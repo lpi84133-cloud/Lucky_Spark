@@ -296,7 +296,12 @@ class _SparkRouterState extends State<SparkRouter>
 
   Future<String?> _takePendingPushUrl() async {
     final String? live = widget.pushes.takeColdUrl();
-    if (live != null && live.isNotEmpty) return live;
+    if (live != null && live.isNotEmpty) {
+      // holdIncoming() wrote to SecureStorage in the background — delete it
+      // so the next normal launch does NOT replay the same push URL.
+      unawaited(widget.vault.stashPendingUrl(null));
+      return live;
+    }
     try {
       return await widget.vault
           .takePendingUrl()
