@@ -1,4 +1,4 @@
-package com.luckyspark.luckysparkgame
+package com.luckyspark.luckysparkgame.host
 
 import android.app.Activity
 import android.content.Intent
@@ -16,16 +16,16 @@ import io.flutter.plugin.common.MethodChannel
  *
  * The channel name must stay in sync with the Dart-side
  * `MethodChannel('luckyspark/native_pick')` used by
- * `lib/overlay/spark_portal.dart`.
+ * `lib/panels/live_event_stage.dart`.
  */
-class MainActivity : FlutterActivity() {
-    private val bridgeName = "luckyspark/native_pick"
-    private val pickCode = 0x4C53
-    private var awaiting: MethodChannel.Result? = null
+class LuckySparkHost : FlutterActivity() {
+    private val chooserChannel = "luckyspark/native_pick"
+    private val pickRequestCode = 0x2A1F
+    private var pendingResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, bridgeName)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, chooserChannel)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "pick" -> {
@@ -43,8 +43,8 @@ class MainActivity : FlutterActivity() {
         mimeTypes: List<String>,
         result: MethodChannel.Result,
     ) {
-        awaiting?.success(emptyList<String>())
-        awaiting = result
+        pendingResult?.success(emptyList<String>())
+        pendingResult = result
 
         val cleanTypes = mimeTypes.filter { it.contains("/") }
         val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
@@ -61,19 +61,19 @@ class MainActivity : FlutterActivity() {
         }
 
         try {
-            startActivityForResult(Intent.createChooser(intent, null), pickCode)
+            startActivityForResult(Intent.createChooser(intent, null), pickRequestCode)
         } catch (e: Exception) {
-            awaiting = null
+            pendingResult = null
             result.success(emptyList<String>())
         }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != pickCode) return
+        if (requestCode != pickRequestCode) return
 
-        val out = awaiting
-        awaiting = null
+        val out = pendingResult
+        pendingResult = null
         if (out == null) return
 
         if (resultCode != Activity.RESULT_OK || data == null) {

@@ -4,13 +4,12 @@ import java.io.FileInputStream
 // ============================================================
 // Lucky Spark — Android app module
 // ============================================================
-// Application identity is derived from lib/cfg/spark_hub.dart. Any
-// rename here MUST also update:
-//   • lib/cfg/spark_hub.dart              — LsHub.packageId / marketId
-//   • lib/cfg/legal_links.dart            — public URLs
-//   • android/app/src/main/kotlin/**/     — folder path + package line
+// Application identity is derived from lib/atlas/app_atlas.dart.  Any
+// rename here MUST also update in lock-step:
+//   • lib/atlas/app_atlas.dart            — AppAtlas.packageId / marketId
+//   • android/app/src/main/kotlin/**/     — folder path + `package` line
 //   • android/app/google-services.json    — package_name
-//   • AndroidManifest.xml                 — android:label
+//   • AndroidManifest.xml                 — android:label + activity name
 // ============================================================
 
 val keyPropertiesFile = rootProject.file("key.properties")
@@ -36,7 +35,7 @@ if (file("google-services.json").exists()) {
 android {
     namespace = "com.luckyspark.luckysparkgame"
 
-    // TZ §"API levels": compileSdk 36 to satisfy plugin transitive deps,
+    // API levels: compileSdk 36 to satisfy plugin transitive deps,
     // targetSdk 35 for the Play Console requirement, minSdk 26 to reach
     // Android 8.0 devices (largest install base compatible with the
     // Firebase + AppsFlyer + local-notifications SDK matrix in use here).

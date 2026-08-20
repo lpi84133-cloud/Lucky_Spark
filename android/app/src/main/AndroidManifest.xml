@@ -18,7 +18,7 @@
         tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.luckyspark.luckysparkgame.host.LuckySparkHost"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""
@@ -38,10 +38,9 @@
             </intent-filter>
 
             <!--
-                AppsFlyer OneLink intent filter.
-                Replace android:host with the OneLink subdomain issued for
-                this project by the AppsFlyer dashboard (App Settings →
-                OneLink → Subdomain). NEVER reuse a subdomain across apps.
+                AppsFlyer OneLink intent filter. The `android:host` value
+                is the OneLink subdomain issued for this project by the
+                AppsFlyer dashboard (App Settings → OneLink → Subdomain).
             -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
@@ -56,7 +55,7 @@
         <!--
             Firebase Messaging defaults. The channel id below MUST match
             the AndroidNotificationChannel id created in
-            lib/link/spark_pushes.dart (LsPushCenter._kChannelId).
+            lib/bridge/alert_hub.dart (AlertHub._kChannelId).
         -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
