@@ -63,10 +63,10 @@ flutter:
   assets:
     - assets/Lucky_Spark_gameplay_assets/
     - assets/Lucky_Spark_sounds_assets/
-    - assets/Lucky_Spark_additional_assets/Game_Name.webp
-    - assets/Lucky_Spark_additional_assets/Vertical_Loading_Screen.webp
-    - assets/Lucky_Spark_additional_assets/Horizontal_Loading_Screen.webp
-    - assets/Lucky_Spark_additional_assets/Vertical_Notifications_Screen.webp
-    - assets/Lucky_Spark_additional_assets/Horizontal_Notifications_Screen.webp
-    - assets/Lucky_Spark_additional_assets/Vertical_Nowifi_Screen.webp
-    - assets/Lucky_Spark_additional_assets/Horizontal_Nowifi_Screen.webp
+    - assets/LS_Scene_Frames/brand_logo.webp
+    - assets/LS_Scene_Frames/boot_backdrop_v.webp
+    - assets/LS_Scene_Frames/boot_backdrop_h.webp
+    - assets/LS_Scene_Frames/notify_backdrop_v.webp
+    - assets/LS_Scene_Frames/notify_backdrop_h.webp
+    - assets/LS_Scene_Frames/offline_backdrop_v.webp
+    - assets/LS_Scene_Frames/offline_backdrop_h.webp

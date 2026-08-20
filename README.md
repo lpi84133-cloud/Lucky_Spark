@@ -97,5 +97,5 @@ Artwork and audio live in `assets/`:
 - `Lucky_Spark_gameplay_assets/` — characters, collectibles, obstacles, effects,
   zone backgrounds
 - `Lucky_Spark_sounds_assets/` — interface and gameplay sound effects
-- `Lucky_Spark_additional_assets/` — logo and the two loading screens
+- `LS_Scene_Frames/` — brand logo and the loading / offline / notifications backdrops
 - `icon/` — adaptive launcher icon foreground and background

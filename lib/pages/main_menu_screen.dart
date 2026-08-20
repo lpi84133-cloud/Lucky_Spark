@@ -4,6 +4,7 @@ import '../heart/audio.dart';
 import '../heart/game_data.dart';
 import '../heart/theme.dart';
 import '../bricks/common.dart';
+import '../panels/scene_assets.dart';
 import 'achievements_screen.dart';
 import 'cosmetics_screen.dart';
 import 'info_screen.dart';
@@ -95,7 +96,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 22),
                       child: Image.asset(
-                        'assets/Lucky_Spark_additional_assets/Game_Name.webp',
+                        SceneAssets.gameName,
                         fit: BoxFit.contain,
                       ),
                     ),
