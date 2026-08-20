@@ -18,8 +18,8 @@
 // `lib/cipher/codec.dart`. Any drift breaks decoding at runtime.
 // ============================================================
 
-const String seed = 'Lu9-bLxRsPn7Kq2M';
-const int cycle = 32;
+const String seed = 'Kv7@nZ4wPq9Rt2Xj';
+const int cycle = 48;
 
 List<int> _buildStream() {
   int hash = 0x811C9DC5;
@@ -27,14 +27,11 @@ List<int> _buildStream() {
     hash = (hash ^ c) & 0xFFFFFFFF;
     hash = (hash * 0x01000193) & 0xFFFFFFFF;
   }
-  int state = hash == 0 ? 0x6B79A5F3 : hash;
+  int state = hash == 0 ? 0x7B39F2A1 : hash;
   final List<int> out = List<int>.filled(cycle, 0);
   for (int i = 0; i < cycle; i++) {
-    state ^= (state << 13) & 0xFFFFFFFF;
-    state ^= state >> 17;
-    state ^= (state << 5) & 0xFFFFFFFF;
-    state &= 0xFFFFFFFF;
-    out[i] = (state >> 16) & 0xFF;
+    state = (state * 1664525 + 1013904223) & 0xFFFFFFFF;
+    out[i] = (state >> 24) & 0xFF;
   }
   return out;
 }
@@ -69,22 +66,19 @@ void main() {
   const String configEndpoint = '';
   const String gcdBase = '';
 
-  // ⚠️ Bump Chrome version for THIS project only. Format: 149.0.<build>.<patch>
+  // ⚠️ Bump Chrome version for THIS project only. Format: 150.0.<build>.<patch>
   //    build ∈ 7500–7900,  patch ∈ 10–250.  Do NOT reuse across projects.
   //    Wipe back to empty right after a pack run.
   const String chromeVersion = '';
   const String webkitVersion = '';
 
-  // Fill these in once the manager delivers credentials. Do NOT commit
-  // populated values — treat this file as a scratch pad and revert the
-  // strings back to empty right after pasting the output into
-  // `lib/cfg/secure_strings.dart`.
+  // Credentials.  Fill in only for the length of one pack run, then
+  // revert to empty strings before committing.
   const String appsflyerKey = '';
   const String firebaseProject = '';
 
-  // Public URLs (kept as encoded bytes so no plaintext ever lands in
-  // the compiled binary or in decompiled Dart snapshots). Same rule
-  // as the credentials above: fill in only for a pack run, then wipe.
+  // Public URLs — encoded through the codec so no plaintext link lands
+  // in the compiled snapshot.  Same rule: wipe after packing.
   const String siteUrl = '';
   const String privacyUrl = '';
   const String supportUrl = '';

@@ -4,41 +4,39 @@ import 'dart:typed_data';
 // Lucky Spark — string codec
 // ============================================================
 // Sensitive strings (config endpoint, attribution key, messaging id,
-// user-agent fragments) never live as plaintext literals in the built
-// APK. They are stored as pre-encoded byte lists produced by
-// `tool/secret_packer.dart` and rebuilt at runtime by [reveal].
+// user-agent fragments, public URLs) never live as plaintext literals
+// in the built APK. They are stored as pre-encoded byte lists produced
+// by `tool/secret_packer.dart` and rebuilt at runtime by [reveal].
 //
-// The scheme is FNV-1a → xorshift32 keystream, XORed with each byte's
-// positional index. The seed and stream length below are unique to this
-// project — do not port them into any other app in the portfolio.
+// Scheme: FNV-1a hash of the seed → LCG (Numerical Recipes constants)
+// keystream, XORed byte-wise with each character's positional index.
+// The seed, cycle length AND keystream algorithm are unique to this
+// project — do not port them into any other app.
 // ============================================================
 
 // Project-unique 16-char opaque ASCII token. Not derivable from the
-// theme, product name, or bundle id (grep-safe).
-const String _seed = 'Lu9-bLxRsPn7Kq2M';
+// theme, product name or bundle id (grep-safe).
+const String _seed = 'Kv7@nZ4wPq9Rt2Xj';
 
 // Cycle length of the keystream. Different from every other project.
-const int _cycle = 32;
+const int _cycle = 48;
 
 Uint8List _forgeStream() {
-  // FNV-1a 32-bit hash over the seed's code units.
+  // FNV-1a 32-bit hash of the seed's code units seeds the generator.
   int hash = 0x811C9DC5;
   for (final int c in _seed.codeUnits) {
     hash = (hash ^ c) & 0xFFFFFFFF;
     hash = (hash * 0x01000193) & 0xFFFFFFFF;
   }
 
-  // Xorshift32 needs a non-zero seed state.
-  int state = hash == 0 ? 0x6B79A5F3 : hash;
+  // LCG needs a non-zero seed state to avoid the fixed-point at 0.
+  int state = hash == 0 ? 0x7B39F2A1 : hash;
   final Uint8List out = Uint8List(_cycle);
   for (int i = 0; i < _cycle; i++) {
-    state ^= (state << 13) & 0xFFFFFFFF;
-    state ^= state >> 17;
-    state ^= (state << 5) & 0xFFFFFFFF;
-    state &= 0xFFFFFFFF;
-    // Take the high byte — the low byte has the most predictable
-    // structure so it makes for a weaker keystream.
-    out[i] = (state >> 16) & 0xFF;
+    // Numerical Recipes LCG: (state * 1664525 + 1013904223) mod 2^32.
+    // Deterministic and cheap; the high byte carries the most entropy.
+    state = (state * 1664525 + 1013904223) & 0xFFFFFFFF;
+    out[i] = (state >> 24) & 0xFF;
   }
   return out;
 }
