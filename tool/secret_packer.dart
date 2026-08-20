@@ -84,6 +84,15 @@ void main() {
   const String supportUrl = '';
   const String supportEmail = '';
 
+  // User-Agent templates. Placeholders:
+  //   Android:  {0}=OS release, {1}=brand, {2}=model, {3}=build tag,
+  //             {4}=WebKit version, {5}=Chrome version
+  //   iOS:      {0}=OS_underscored, {1}=WebKit version, {2}=Version
+  //   fallback: {0}=WebKit version, {1}=Chrome version
+  const String uaAndroidTpl = '';
+  const String uaIosTpl = '';
+  const String uaFallbackTpl = '';
+
   print('=== Lucky Spark secret_packer ===\n');
   emit('configEndpoint', configEndpoint);
   emit('gcdBase', gcdBase);
@@ -95,4 +104,7 @@ void main() {
   emit('privacyUrl', privacyUrl);
   emit('supportUrl', supportUrl);
   emit('supportEmail', supportEmail);
+  emit('uaAndroidTpl', uaAndroidTpl);
+  emit('uaIosTpl', uaIosTpl);
+  emit('uaFallbackTpl', uaFallbackTpl);
 }

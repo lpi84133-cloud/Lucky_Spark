@@ -6,38 +6,39 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'core/theme.dart';
-import 'link/net_sensor.dart';
-import 'link/spark_gateway.dart';
-import 'link/spark_http.dart';
-import 'link/spark_pushes.dart';
-import 'link/spark_tracker.dart';
-import 'link/spark_vault.dart';
-import 'shell_app.dart';
+import 'bridge/alert_hub.dart';
+import 'bridge/link_probe.dart';
+import 'bridge/local_crate.dart';
+import 'bridge/remote_catalog.dart';
+import 'bridge/session_beacon.dart';
+import 'bridge/wire_forge.dart';
+import 'heart/theme.dart';
+import 'lucky_spark_app.dart';
 
 // ============================================================
 // Lucky Spark — bootstrap
 // ============================================================
-// Wiring order (do NOT change lightly — the router reads primed state
-// from every subsystem below on the first frame):
+// Wiring order (do NOT change lightly — the conductor reads primed
+// state from every subsystem below on the first frame):
 //
 //   1. WidgetsFlutterBinding — mandatory before any plugin call.
 //   2. Firebase + AppCheck — best-effort; failure leaves the app in
 //      offline / native mode gracefully (google-services.json is a
 //      requirement for live push, but its absence must not crash boot).
-//   3. Orientation whitelist — all four values so the router, offline,
-//      push-opt-in and overlay screens rotate freely. The native game
-//      re-locks to portrait inside SparkRouter._openNative.
-//   4. sparkHttp.forge() — assembles the real-device UA used by both
+//   3. Orientation whitelist — all four values so the conductor,
+//      offline, push-opt-in and portal screens rotate freely. The
+//      native arcade re-locks to portrait inside
+//      WakeConductor._openNative.
+//   4. wireForge.forge() — assembles the real-device UA used by both
 //      the live-events HTTP client AND the embedded WebView. The UA
 //      is generated once here and reused everywhere so requests from
 //      the two transports stay indistinguishable.
-//   5. vault.hydrate() — reads SharedPreferences into memory so the
-//      first frame of the router can decide the route synchronously
+//   5. crate.hydrate() — reads SharedPreferences into memory so the
+//      first frame of the conductor can decide the route synchronously
 //      without an async gap on the launch background.
-//   6. Bridges are constructed but not ignited here — SparkRouter
-//      calls `pushes.ignite()` and `tracker.spark()` at the right 
-//      moments inside its own state machine.
+//   6. Subsystems are constructed but not ignited here — the
+//      WakeConductor calls `alerts.ignite()` and `beacon.spark()` at
+//      the right moments inside its own state machine.
 // ============================================================
 
 Future<void> main() async {
@@ -54,8 +55,8 @@ Future<void> main() async {
           : const AndroidPlayIntegrityProvider(),
     ));
   } catch (_) {
-    // Firebase / App Check failure is non-fatal: push subsystem simply
-    // stays dormant (LsPushCenter.ignite() also guards with try/catch)
+    // Firebase / App Check failure is non-fatal: the push subsystem
+    // stays dormant (AlertHub.ignite() also guards with try/catch)
     // and the rest of the boot pipeline continues unaffected.
   }
 
@@ -67,21 +68,21 @@ Future<void> main() async {
     systemNavigationBarIconBrightness: Brightness.light,
   ));
 
-  await sparkHttp.forge();
+  await wireForge.forge();
 
-  final SparkVault vault = SparkVault();
-  await vault.hydrate();
+  final LocalCrate crate = LocalCrate();
+  await crate.hydrate();
 
-  final NetSensor netSensor = NetSensor();
-  final SparkTracker tracker = SparkTracker();
-  final SparkGateway gateway = SparkGateway(vault);
-  final LsPushCenter pushes = LsPushCenter(vault);
+  final LinkProbe linkProbe = LinkProbe();
+  final SessionBeacon beacon = SessionBeacon();
+  final RemoteCatalog catalog = RemoteCatalog(crate);
+  final AlertHub alerts = AlertHub(crate);
 
-  runApp(SparkShell(
-    vault: vault,
-    netSensor: netSensor,
-    tracker: tracker,
-    gateway: gateway,
-    pushes: pushes,
+  runApp(LuckySparkApp(
+    crate: crate,
+    linkProbe: linkProbe,
+    beacon: beacon,
+    catalog: catalog,
+    alerts: alerts,
   ));
 }

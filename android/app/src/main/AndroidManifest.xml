@@ -63,7 +63,7 @@
             android:resource="@drawable/ic_notification"/>
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
-            android:value="luckyspark_alerts"/>
+            android:value="neon_broadcasts"/>
 
         <meta-data
             android:name="flutterEmbedding"
