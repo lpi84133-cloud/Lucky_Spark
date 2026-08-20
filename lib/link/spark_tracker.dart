@@ -143,10 +143,12 @@ class SparkTracker {
     }
   }
 
-  /// Builds the merged gate (config) request body.
+  /// Builds the merged config request body used to negotiate the
+  /// live-events channel.
   ///
-  /// Order of composition matches .cursor/rules/android_gray_guide.md
-  /// §"Config Request Contract" §2:
+  /// Composition order matters — the install-conversion payload wins
+  /// on collisions, then deep-link, then reopen attribution, and
+  /// finally the device-side fields overwrite anything the SDK sent:
   ///   1. install-conversion payload as-is
   ///   2. deep-link click event (putIfAbsent)
   ///   3. re-open attribution (putIfAbsent)

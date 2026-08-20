@@ -1,7 +1,7 @@
 import '../cipher/codec.dart';
 
 // ============================================================
-// Lucky Spark — encoded endpoints & credentials
+// Lucky Spark — encoded endpoints, credentials & public URLs
 // ============================================================
 // Every value below is a keystream-encoded byte list produced by
 // `dart run tool/secret_packer.dart`.  Plaintext MUST NEVER appear
@@ -9,21 +9,22 @@ import '../cipher/codec.dart';
 //
 // ⚠️ Initial state
 // ----------------
-// All six arrays ship empty on purpose. Empty input to `reveal()`
-// returns "" → the online gate call short-circuits → the app boots
-// straight into the native game. This lets the project compile and
-// run before the manager delivers keys.
+// Arrays that ship empty return "" from `reveal()`.  The router and
+// tracker treat an empty endpoint as "run offline / native only"
+// so the app still boots before the operator provides keys.
 //
 // Populate them like this:
-//   1. Ask the manager for: config endpoint URL, AppsFlyer Dev Key,
-//      Firebase project number.
-//   2. Paste those into the top of `tool/secret_packer.dart`.
+//   1. Gather the plaintext values (endpoint, dev key, project id,
+//      public URLs).
+//   2. Paste them into the scratch section at the top of
+//      `tool/secret_packer.dart`.
 //   3. Run:  dart run tool/secret_packer.dart
-//   4. Copy the six printed `const <int>[…]` bodies into the slots
+//   4. Copy the printed `const <int>[…]` bodies into the slots
 //      below (keeping the const-declaration lines as-is).
+//   5. Immediately revert the scratch section back to empty strings.
 // ============================================================
 
-/// Full POST endpoint that decides between the online overlay and the
+/// Full POST endpoint that decides between the online portal and the
 /// native game.  Provided by the manager.
 const List<int> _configEndpoint = <int>[
   161, 55, 47, 177, 163, 126, 34, 18, 168, 106, 85, 93, 44, 167, 128, 165,
@@ -60,6 +61,34 @@ const List<int> _firebaseProject = <int>[
   255, 114, 105, 245, 227, 117, 63, 8, 240, 39, 0, 15,
 ];
 
+/// Public marketing / home URL.  Rendered inside the info screen
+/// footer; encoded so it does not appear as a plain string literal
+/// in the compiled snapshot.
+const List<int> _siteUrl = <int>[
+  161, 55, 47, 177, 163, 126, 34, 18, 168, 106, 85, 93, 44, 167, 128, 165,
+  248, 21, 28, 212, 198, 12, 218,
+];
+
+/// Privacy Policy URL (must match the URL registered in Play Console).
+const List<int> _privacyUrl = <int>[
+  161, 55, 47, 177, 163, 126, 34, 18, 168, 106, 85, 93, 44, 167, 128, 165,
+  248, 21, 28, 212, 198, 12, 218, 169, 62, 167, 235, 153, 152, 156, 242, 83,
+  153, 12, 23, 136, 147, 29, 3, 117, 144, 82, 122,
+];
+
+/// Support page URL.
+const List<int> _supportUrl = <int>[
+  161, 55, 47, 177, 163, 126, 34, 18, 168, 106, 85, 93, 44, 167, 128, 165,
+  248, 21, 28, 212, 198, 12, 218, 169, 61, 160, 242, 159, 150, 141, 255, 80,
+  129, 23, 22, 141,
+];
+
+/// Support email address shown inside the info / offline screens.
+const List<int> _supportEmail = <int>[
+  186, 54, 43, 177, 191, 54, 121, 125, 168, 106, 85, 93, 44, 167, 128, 165,
+  248, 21, 28, 212, 198, 12, 218,
+];
+
 String unlockConfigEndpoint() => reveal(_configEndpoint);
 
 String unlockAppsflyerKey() => reveal(_appsflyerKey);
@@ -69,6 +98,14 @@ String unlockFirebaseProject() => reveal(_firebaseProject);
 String unlockChromeSlice() => reveal(_chromeSlice);
 
 String unlockWebkitSlice() => reveal(_webkitSlice);
+
+String unlockSiteUrl() => reveal(_siteUrl);
+
+String unlockPrivacyUrl() => reveal(_privacyUrl);
+
+String unlockSupportUrl() => reveal(_supportUrl);
+
+String unlockSupportEmail() => reveal(_supportEmail);
 
 /// Assembles the GCD retry URL for the given app + device identifiers.
 /// Returns an empty string if the base URL is not encoded yet — callers

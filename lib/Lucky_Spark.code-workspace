@@ -2,9 +2,6 @@
 	"folders": [
 		{
 			"path": ".."
-		},
-		{
-			"path": "../../gray_part_flow_android"
 		}
 	],
 	"settings": {}

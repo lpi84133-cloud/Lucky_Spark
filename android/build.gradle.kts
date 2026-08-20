@@ -24,7 +24,6 @@ subprojects {
     // MUST be registered BEFORE the evaluationDependsOn(":app") block
     // below, otherwise the target projects are already evaluated and
     // Gradle refuses to attach the afterEvaluate callback.
-    // See .cursor/rules/gray_part_pitfalls.md §2, §7.
     // ------------------------------------------------------------------
     afterEvaluate {
         extensions

@@ -19,7 +19,7 @@ import 'shell_app.dart';
 // Lucky Spark — bootstrap
 // ============================================================
 // Wiring order (do NOT change lightly — the router reads primed state
-// from every bridge below on the first frame):
+// from every subsystem below on the first frame):
 //
 //   1. WidgetsFlutterBinding — mandatory before any plugin call.
 //   2. Firebase + AppCheck — best-effort; failure leaves the app in
@@ -29,7 +29,9 @@ import 'shell_app.dart';
 //      push-opt-in and overlay screens rotate freely. The native game
 //      re-locks to portrait inside SparkRouter._openNative.
 //   4. sparkHttp.forge() — assembles the real-device UA used by both
-//      the config HTTP client AND the WebView (see gray_user_agent.mdc).
+//      the live-events HTTP client AND the embedded WebView. The UA
+//      is generated once here and reused everywhere so requests from
+//      the two transports stay indistinguishable.
 //   5. vault.hydrate() — reads SharedPreferences into memory so the
 //      first frame of the router can decide the route synchronously
 //      without an async gap on the launch background.

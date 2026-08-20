@@ -1,5 +1,11 @@
+import '../cfg/spark_hub.dart';
+
 /// Bundled copies of the Privacy Policy and Support pages so both remain
 /// available without a network connection. Rendered as black text on white.
+///
+/// URLs and the contact email are interpolated from [LsHub] at call time
+/// so no plaintext link string ever appears as a literal in the Dart
+/// snapshot — the bytes stay encoded through `secure_strings.dart`.
 class OfflinePages {
   OfflinePages._();
 
@@ -34,11 +40,14 @@ class OfflinePages {
 
   static const String _foot = '</body></html>';
 
-  static const String privacy = '''$_head
+  static String get privacy {
+    final String email = LsHub.supportEmail;
+    final String privacyUrl = LsHub.privacyUrl;
+    return '''$_head
 <h1>Privacy Policy</h1>
-<div class="meta">Effective date: June 2026 &middot; Lucky Spark</div>
+<div class="meta">Effective date: June 2026 &middot; ${LsHub.displayName}</div>
 
-<p>Developer ("we", "us", or "our") operates the <strong>Lucky Spark</strong>
+<p>Developer ("we", "us", or "our") operates the <strong>${LsHub.displayName}</strong>
 mobile application ("Service"). This Privacy Policy explains how information is
 collected, used, and protected when you use the Service.</p>
 
@@ -86,8 +95,8 @@ comply with legal obligations, resolve disputes, and enforce agreements.</p>
 
 <h2>Data Deletion</h2>
 <p>Users have the right to request deletion of their personal data. To request
-deletion of data associated with Lucky Spark, please contact us at:</p>
-<div class="box">Email: <span class="email">support@luckysparrk.com</span></div>
+deletion of data associated with ${LsHub.displayName}, please contact us at:</p>
+<div class="box">Email: <span class="email">$email</span></div>
 <p>When submitting a deletion request, please provide sufficient information to
 identify your account or device. Verified requests will be processed within a
 reasonable timeframe.</p>
@@ -113,21 +122,25 @@ periodically.</p>
 <p>If you have questions about this Privacy Policy or wish to exercise your
 privacy rights, please contact:</p>
 <div class="box">
-  Developer: Lucky Spark<br>
-  Email: <span class="email">support@luckysparrk.com</span><br>
-  Web: https://luckysparrk.com/privacy-policy.html
+  Developer: ${LsHub.displayName}<br>
+  Email: <span class="email">$email</span><br>
+  Web: $privacyUrl
 </div>
 $_foot''';
+  }
 
-  static const String support = '''$_head
+  static String get support {
+    final String email = LsHub.supportEmail;
+    final String supportUrl = LsHub.supportUrl;
+    return '''$_head
 <h1>Support</h1>
-<div class="meta">Lucky Spark &middot; help &amp; frequently asked questions</div>
+<div class="meta">${LsHub.displayName} &middot; help &amp; frequently asked questions</div>
 
 <p>Need a hand? Send us a message and include your device model and a short
 description of the problem so we can help faster.</p>
 <div class="box">
-  Email: <span class="email">support@luckysparrk.com</span><br>
-  Support page: https://luckysparrk.com/support.html
+  Email: <span class="email">$email</span><br>
+  Support page: $supportUrl
 </div>
 
 <h2>How do I control the coin?</h2>
@@ -162,6 +175,7 @@ latest version of these information pages.</p>
 <h2>How can I delete my data?</h2>
 <p>Use "Reset progress" in Settings to erase your local progress, or uninstall
 the app to remove everything. For any other request write to
-<span class="email">support@luckysparrk.com</span>.</p>
+<span class="email">$email</span>.</p>
 $_foot''';
+  }
 }

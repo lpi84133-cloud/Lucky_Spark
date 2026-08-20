@@ -26,28 +26,27 @@ import '../spec/gate_verdict.dart';
 // ============================================================
 // SparkRouter — single entry point after Flutter starts
 // ============================================================
-// Runs the full state machine described in
-// .cursor/rules/android_gray_guide.md §"Gray Flow State Machine":
+// Runs the boot state machine that decides between the native
+// arcade and the live-events portal:
 //
 //   BootMode.pending → first launch
-//     • offline?      → NoWifiPage (frame ONE, no splash flicker)
-//     • gate allowed  → PushOptInPage → SparkPortal
-//     • gate denied   → preload game assets → MainMenuScreen
+//     • offline?           → NoWifiPage (frame ONE, no splash flicker)
+//     • events allowed     → PushOptInPage → SparkPortal
+//     • events unavailable → preload game assets → MainMenuScreen
 //
 //   BootMode.overlay → returning "online" user
 //     • pending push URL wins over everything
-//     • offline?      → NoWifiPage
-//     • gate allowed  → SparkPortal (new URL)
-//     • gate failed   → SparkPortal (last-known-good cached URL)
-//     • no cache      → NoWifiPage
+//     • offline?             → NoWifiPage
+//     • events allowed       → SparkPortal (new URL)
+//     • events lookup failed → SparkPortal (last-known-good cached URL)
+//     • no cache             → NoWifiPage
 //
 //   BootMode.game    → returning "native" user
 //     • load game assets → MainMenuScreen (no network needed)
 //
 // The progress bar and Loading… caption are the visual heartbeat: they
 // start at 0, only ever increase, and hit 1.0 at the exact frame the
-// next route is pushed (see .cursor/rules/android_gray_guide.md
-// §"Loading bar animation").
+// next route is pushed.
 // ============================================================
 
 class SparkRouter extends StatefulWidget {
@@ -97,10 +96,9 @@ class _SparkRouterState extends State<SparkRouter>
       unawaited(precacheImage(
         const AssetImage(LsShellAssets.horizontalLoading), context));
     });
-    // Same as the template FlowRouter: start the pipeline in initState,
-    // not after the first frame — a post-frame delay plus a hung
-    // getToken() is what made cold-start push taps sit on loading
-    // for minutes.
+    // Kick the pipeline off in initState (not after the first frame):
+    // a post-frame delay stacked with a hung FCM getToken() previously
+    // made cold-start push taps sit on the loading screen for minutes.
     _drive();
   }
 
@@ -335,9 +333,10 @@ class _SparkRouterState extends State<SparkRouter>
   // Routing
   // ────────────────────────────────────────────────────────────
 
-  // Mirrors template FlowRouter._toWeb: invite screen if the vault
-  // says so, otherwise straight into the WebView. No skipInvite flag —
-  // pending push URLs take the same path.
+  // Route into the live-events portal: show the push-invite screen
+  // if the vault flags a fresh session, otherwise go straight to
+  // SparkPortal. No skipInvite flag — pending push URLs take the
+  // same path so users always see the invite when it is due.
   void _openOverlay(String url) {
     if (_navigated || !mounted) return;
     _navigated = true;
@@ -370,8 +369,9 @@ class _SparkRouterState extends State<SparkRouter>
   Future<void> _openNative() async {
     if (_navigated || !mounted) return;
     _navigated = true;
-    // Native mode never opens the WebView, even on a later push tap
-    // (guide § Gray Flow State Machine — offline is permanent).
+    // Native mode never opens the portal, even on a later push tap:
+    // once the boot machine decided this install is native-only,
+    // that decision is permanent.
     widget.pushes.onUrlIntent = null;
     // The native game is portrait-only.
     await SystemChrome.setPreferredOrientations(<DeviceOrientation>[

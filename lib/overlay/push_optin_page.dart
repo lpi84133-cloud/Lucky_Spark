@@ -8,13 +8,14 @@ import 'ls_shell_assets.dart';
 import 'pill_button.dart';
 import 'spark_portal.dart';
 
-/// Push opt-in promo shown once before the WebView on the online path.
+/// Push opt-in promo shown once before the portal on the online path.
 /// Uses the project's dedicated Notifications artwork (orientation-
 /// aware). Accept triggers the OS permission dialog; Skip arms a
-/// cooldown. Either way the user proceeds to the content overlay.
+/// cooldown. Either way the user proceeds to the content portal.
 ///
 /// Both actions render as real gradient pills (Accept + Skip) — never
-/// a text link — per .cursor/rules/gray_part_pitfalls.md §12.
+/// a text link — so both options carry the same visual weight and the
+/// user's choice is a genuine decision rather than a nudge.
 ///
 /// Landscape does NOT use SafeArea (side notches would push the button
 /// column off centre). Layout is horizontally centred and anchored as
@@ -41,9 +42,9 @@ class _PushOptInPageState extends State<PushOptInPage> {
   @override
   void initState() {
     super.initState();
-    // Same contract as SparkPortal / template WebStage.onLink: a warm
-    // tap while this screen is up must open the push URL in-app, not
-    // wait until Accept/Skip. SparkPortal.initState overwrites this.
+    // Same contract as SparkPortal.onLink: a warm tap arriving while
+    // this screen is up must open the push URL in-app, not wait until
+    // Accept/Skip. SparkPortal.initState overwrites this handler.
     widget.pushes.onUrlIntent = (String url) {
       if (!mounted) return;
       _openPortal(url);

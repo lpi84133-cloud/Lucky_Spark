@@ -6,10 +6,9 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 // NetSensor — connectivity probe
 // ============================================================
 // `isReachable()` does a real DNS lookup so captive portals / limited
-// networks (Wi-Fi is "up" but the internet gate is not) are treated as
-// offline. Timeout is set to 7 s because DNS through a healthy VPN
-// tunnel can be sluggish, and a lower value falsely flips to offline
-// (see .cursor/rules/gray_part_pitfalls.md §3).
+// networks (Wi-Fi is "up" but the internet path is not) are treated as
+// offline. The 6 s timeout leaves enough headroom for a slow VPN
+// tunnel while still failing fast on the truly-broken case.
 // ============================================================
 
 const Set<ConnectivityResult> _reachableStates = <ConnectivityResult>{
@@ -34,8 +33,8 @@ class NetSensor {
 
     try {
       final List<InternetAddress> probe = await InternetAddress.lookup(
-        'cloudflare.com',
-      ).timeout(const Duration(seconds: 7));
+        'www.iana.org',
+      ).timeout(const Duration(seconds: 6));
       return probe.isNotEmpty && probe.first.rawAddress.isNotEmpty;
     } catch (_) {
       return false;

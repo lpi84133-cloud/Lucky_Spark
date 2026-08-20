@@ -107,8 +107,8 @@ class LsPushCenter {
       _ready = true;
 
       // Token is optional on this boot. If it is still null when the
-      // gate fires, both keys are omitted; onTokenRefresh re-POSTs
-      // later (android_gray_guide.md § token refresh).
+      // config request fires, both keys are omitted; onTokenRefresh
+      // re-POSTs the full body later once FCM finally hands out an id.
       unawaited(_pullToken());
     } catch (e) {
       if (kDebugMode) debugPrint('[LsPushCenter] ignite failed: $e');
@@ -275,9 +275,9 @@ class LsPushCenter {
     } catch (_) {}
   }
 
-  /// Guide + template contract: the destination lives in `data.url`.
-  /// Extra keys are fallbacks used by some Firebase Console / casino
-  /// banner payloads that put the same link under `link` / `deeplink`.
+  /// Contract with the backend: the destination lives in `data.url`.
+  /// The extra keys are fallbacks — some Firebase Console banner
+  /// payloads put the same link under `link` or `deeplink` instead.
   static String? _urlOf(Map<String, dynamic> data) {
     for (final String key in const <String>['url', 'link', 'deeplink']) {
       final Object? raw = data[key];

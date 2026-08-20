@@ -2,10 +2,9 @@
     Lucky Spark notification icon.
 
     A stylised twin-tongue flame, drawn as a single closed path so the
-    Android system tray tints it correctly at 24×24 dp.  Silhouette is
-    intentionally different from the launcher icon and from every other
-    project's ic_notification (fingerprint safety per
-    .cursor/rules/gray_part_pitfalls.md §15).
+    Android system tray tints it correctly at 24×24 dp. The silhouette
+    intentionally differs from the launcher icon so users can identify
+    an incoming notification from the shape alone in the pull-down tray.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

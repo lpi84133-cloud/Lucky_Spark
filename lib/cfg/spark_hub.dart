@@ -1,12 +1,11 @@
-import 'legal_links.dart';
 import 'secure_strings.dart';
 
 // ============================================================
 // LsHub — single access point for app-wide constants
 // ============================================================
-// Identity fields are plain literals; endpoints and credentials
-// resolve lazily through the codec so plaintext never lands in the
-// compiled binary.
+// Identity fields are plain literals; endpoints, credentials AND
+// public URLs resolve lazily through the codec so plaintext never
+// lands in the compiled binary.
 //
 // If any of the identity fields below change, remember to update in
 // lock-step:
@@ -32,15 +31,17 @@ class LsHub {
   static String get appsflyerKey => unlockAppsflyerKey();
   static String get firebaseProject => unlockFirebaseProject();
 
-  // ── Public URLs (safe as plain strings) ──
-  static const String siteUrl = kSiteHome;
-  static const String privacyUrl = kPrivacyPolicyUrl;
-  static const String supportUrl = kSupportUrl;
+  // ── Lazy-resolved public URLs (encoded so they don't ship as
+  //    plaintext literals inside the AOT snapshot). ──
+  static String get siteUrl => unlockSiteUrl();
+  static String get privacyUrl => unlockPrivacyUrl();
+  static String get supportUrl => unlockSupportUrl();
+  static String get supportEmail => unlockSupportEmail();
 
   // ── Timing knobs ──
 
   /// Push-invite screen re-appearance interval after Skip / user-cancelled
-  /// permission (3 days, per TZ §"Push permission").
+  /// permission (3 days).
   static const int pushOptInCooldown = 3 * 24 * 60 * 60;
 
   /// Delay before re-fetching attribution when the first AppsFlyer

@@ -10,9 +10,9 @@ import io.flutter.plugin.common.MethodChannel
  * Lucky Spark host activity.
  *
  * Bridges the WebView's <input type="file"> requests over a Method
- * Channel to the system chooser. Keeping this in pure Android avoids
- * pulling `file_picker` (whose Kotlin-only 10.x collides with Flutter's
- * built-in Kotlin support — see .cursor/rules/gray_part_pitfalls.md §1).
+ * Channel to the Android system chooser. Keeping the picker in pure
+ * Android avoids pulling `file_picker`, whose Kotlin-only 10.x branch
+ * collides with the Kotlin stdlib bundled by Flutter's Android runtime.
  *
  * The channel name must stay in sync with the Dart-side
  * `MethodChannel('luckyspark/native_pick')` used by

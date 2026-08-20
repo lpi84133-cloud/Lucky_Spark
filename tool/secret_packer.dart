@@ -64,14 +64,16 @@ void emit(String label, String plain) {
 void main() {
   // ─── Fill in the plaintext values, then run this script ───
 
-  // Provided by the manager (never commit populated values):
-  const String configEndpoint = 'https://luckysparrk.com/config.php';
-  const String gcdBase = 'https://gcdsdk.appsflyer.com/install_data/v4.0/';
+  // Provided by the manager (never commit populated values).
+  // Wipe these back to empty strings right after a pack run.
+  const String configEndpoint = '';
+  const String gcdBase = '';
 
   // ⚠️ Bump Chrome version for THIS project only. Format: 149.0.<build>.<patch>
   //    build ∈ 7500–7900,  patch ∈ 10–250.  Do NOT reuse across projects.
-  const String chromeVersion = '149.0.7743.87';
-  const String webkitVersion = '537.36';
+  //    Wipe back to empty right after a pack run.
+  const String chromeVersion = '';
+  const String webkitVersion = '';
 
   // Fill these in once the manager delivers credentials. Do NOT commit
   // populated values — treat this file as a scratch pad and revert the
@@ -80,6 +82,14 @@ void main() {
   const String appsflyerKey = '';
   const String firebaseProject = '';
 
+  // Public URLs (kept as encoded bytes so no plaintext ever lands in
+  // the compiled binary or in decompiled Dart snapshots). Same rule
+  // as the credentials above: fill in only for a pack run, then wipe.
+  const String siteUrl = '';
+  const String privacyUrl = '';
+  const String supportUrl = '';
+  const String supportEmail = '';
+
   print('=== Lucky Spark secret_packer ===\n');
   emit('configEndpoint', configEndpoint);
   emit('gcdBase', gcdBase);
@@ -87,4 +97,8 @@ void main() {
   emit('webkitVersion', webkitVersion);
   emit('appsflyerKey', appsflyerKey);
   emit('firebaseProject', firebaseProject);
+  emit('siteUrl', siteUrl);
+  emit('privacyUrl', privacyUrl);
+  emit('supportUrl', supportUrl);
+  emit('supportEmail', supportEmail);
 }

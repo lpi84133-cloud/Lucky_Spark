@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
 
-/// Big gradient action button used across the overlay screens (offline,
-/// push-opt-in). Kept distinct from the native game's `NeonButton` so the
-/// gray flow has its own visual identity while still fitting the Lucky
-/// Spark neon palette.
+/// Big gradient action button used across the portal-adjacent screens
+/// (offline, push-opt-in). Kept visually distinct from the native
+/// arcade's `NeonButton` so the portal-adjacent screens have their own
+/// identity while still fitting the Lucky Spark neon palette.
 ///
 /// The label uses `height: 1.0` + `crossAxisAlignment.center` explicitly
-/// to eliminate baseline drift — see .cursor/rules/gray_part_pitfalls.md
-/// §13.
+/// to eliminate baseline drift on Android Roboto vs. iOS SF fallback.
 class LsPillButton extends StatefulWidget {
   const LsPillButton({
     super.key,
@@ -114,7 +113,8 @@ class _LsPillButtonState extends State<LsPillButton> {
 
 /// Alternative gradient palette for the "Skip" button on the push-opt-in
 /// screen. Same gradient family as the primary button so the two never
-/// feel like a real button + a text link (§12 of the pitfalls).
+/// feel like a real button + a text link — keeping the two options
+/// visually equal-weight.
 class LsGhostPillButton extends StatelessWidget {
   const LsGhostPillButton({
     super.key,

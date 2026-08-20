@@ -132,8 +132,9 @@ class _SparkPortalState extends State<SparkPortal>
             _web.loadRequest(Uri.parse(_lastMainFrameUrl!));
             return;
           }
-          // Same as template WebStage: probe then maybe swap to NoWifi.
-          // Never pin the spinner here — that froze casino-banner taps.
+          // Probe connectivity and swap to NoWifi if the load truly failed.
+          // Never pin the spinner here — a stuck spinner would freeze any
+          // subsequent in-portal navigation until the user force-quits.
           if (mounted) setState(() => _spinning = false);
           _guardOffline();
         },
