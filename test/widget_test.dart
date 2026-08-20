@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:luckysparkgame/core/game_data.dart';
+import 'package:luckysparkgame/heart/game_data.dart';
 
 void main() {
   test('upgrade costs grow with each level', () {

@@ -1,4 +1,4 @@
-import 'secure_strings.dart';
+import 'packed_strings.dart';
 
 // ============================================================
 // AppAtlas — single access point for app-wide constants
@@ -27,16 +27,16 @@ class AppAtlas {
   static const String storeNumericId = '';
 
   // ── Lazy-resolved endpoints & credentials ──
-  static String get catalogEndpoint => unlockConfigEndpoint();
-  static String get attributionDevKey => unlockAppsflyerKey();
-  static String get messagingProjectId => unlockFirebaseProject();
+  static String get catalogEndpoint => peelConfigEndpoint();
+  static String get attributionDevKey => peelAppsflyerKey();
+  static String get messagingProjectId => peelFirebaseProject();
 
   // ── Lazy-resolved public URLs (encoded so they don't ship as
   //    plaintext literals inside the AOT snapshot). ──
-  static String get siteUrl => unlockSiteUrl();
-  static String get privacyUrl => unlockPrivacyUrl();
-  static String get supportUrl => unlockSupportUrl();
-  static String get supportEmail => unlockSupportEmail();
+  static String get siteUrl => peelSiteUrl();
+  static String get privacyUrl => peelPrivacyUrl();
+  static String get supportUrl => peelSupportUrl();
+  static String get supportEmail => peelSupportEmail();
 
   // ── Timing knobs ──
 

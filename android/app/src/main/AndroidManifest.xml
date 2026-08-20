@@ -55,7 +55,7 @@
         <!--
             Firebase Messaging defaults. The channel id below MUST match
             the AndroidNotificationChannel id created in
-            lib/bridge/alert_hub.dart (AlertHub._kChannelId).
+            lib/bridge/notice_bus.dart (NoticeBus._kChannelId).
         -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"

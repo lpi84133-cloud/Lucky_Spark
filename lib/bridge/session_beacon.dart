@@ -6,7 +6,7 @@ import 'package:appsflyer_sdk/appsflyer_sdk.dart';
 import 'package:flutter/foundation.dart';
 
 import '../atlas/app_atlas.dart';
-import '../atlas/secure_strings.dart';
+import '../atlas/packed_strings.dart';
 import 'wire_forge.dart';
 
 // ============================================================
@@ -195,7 +195,7 @@ class SessionBeacon {
       if (id == null) return null;
       final String appId =
           Platform.isIOS ? AppAtlas.storeNumericId : AppAtlas.packageId;
-      final String url = unlockGcdUrl(appId, id);
+      final String url = peelGcdUrl(appId, id);
       if (url.isEmpty) return null;
 
       final response = await wireForge.get(

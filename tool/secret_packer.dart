@@ -3,46 +3,53 @@
 // Lucky Spark — secret packer
 // ============================================================
 // Encodes plaintext secrets into byte arrays that mirror the codec
-// in `lib/cipher/codec.dart`. Run with:
+// in `lib/veil/codec.dart`. Run with:
 //
 //     dart run tool/secret_packer.dart
 //
 // then paste the printed `const <int>[…]` bodies into the matching
-// slots inside `lib/cfg/secure_strings.dart`.
+// slots inside `lib/atlas/packed_strings.dart`.
 //
 // ⚠️ Always invoke via `dart run` — a PowerShell port overflows int
-//    values at 32 bits on Windows and corrupts the encoded output
-//    (symptom: `FormatException: Invalid HTTP header field value`).
+//    values at 32 bits on Windows and corrupts the encoded output.
 //
-// The `seed` / `cycle` values below MUST match the ones in
-// `lib/cipher/codec.dart`. Any drift breaks decoding at runtime.
+// The salts / word count / tap distances below MUST match the ones
+// in `lib/veil/codec.dart`. Any drift breaks decoding at runtime.
 // ============================================================
 
-const String seed = 'Kv7@nZ4wPq9Rt2Xj';
-const int cycle = 48;
+const int _saltA = 0x71B4D5A03F5FE29C;
+const int _saltB = 0x09B4D8BA13F72E5C;
+const int _wordCount = 40;
+const int _tapStride = 13;
+const int _tapOffset = 7;
 
-List<int> _buildStream() {
-  int hash = 0x811C9DC5;
-  for (final int c in seed.codeUnits) {
-    hash = (hash ^ c) & 0xFFFFFFFF;
-    hash = (hash * 0x01000193) & 0xFFFFFFFF;
-  }
-  int state = hash == 0 ? 0x7B39F2A1 : hash;
-  final List<int> out = List<int>.filled(cycle, 0);
-  for (int i = 0; i < cycle; i++) {
-    state = (state * 1664525 + 1013904223) & 0xFFFFFFFF;
-    out[i] = (state >> 24) & 0xFF;
+List<int> _buildTable() {
+  final List<int> out = List<int>.filled(_wordCount, 0);
+  int x = _saltA ^ _saltB;
+  // Must mirror `lib/veil/codec.dart` exactly.
+  const int m1 = 0xA26E62F63F9E7C29;
+  const int m2 = 0xFF51AFD7ED558CCD;
+  const int m3 = 0xC4CEB9FE1A85EC53;
+  for (int i = 0; i < _wordCount; i++) {
+    x = x + m1;
+    int z = x;
+    z = (z ^ (z >>> 33)) * m2;
+    z = (z ^ (z >>> 33)) * m3;
+    z = z ^ (z >>> 33);
+    out[i] = z & 0xFF;
   }
   return out;
 }
 
-final List<int> _stream = _buildStream();
+final List<int> _table = _buildTable();
 
 List<int> pack(String plain) {
   final List<int> bytes = plain.codeUnits;
   final List<int> out = List<int>.filled(bytes.length, 0);
   for (int i = 0; i < bytes.length; i++) {
-    out[i] = (bytes[i] ^ _stream[i % cycle] ^ (i & 0xFF)) & 0xFF;
+    final int tap1 = _table[i % _wordCount];
+    final int tap2 = _table[(i * _tapStride + _tapOffset) % _wordCount];
+    out[i] = (bytes[i] ^ tap1 ^ tap2) & 0xFF;
   }
   return out;
 }
@@ -66,9 +73,9 @@ void main() {
   const String configEndpoint = '';
   const String gcdBase = '';
 
-  // ⚠️ Bump Chrome version for THIS project only. Format: 150.0.<build>.<patch>
-  //    build ∈ 7500–7900,  patch ∈ 10–250.  Do NOT reuse across projects.
-  //    Wipe back to empty right after a pack run.
+  // Chrome / WebKit slices used inside the forged UA. Format:
+  // `150.0.<build>.<patch>` for Chrome, `<major>.<minor>` for WebKit.
+  // Wipe back to empty right after a pack run.
   const String chromeVersion = '';
   const String webkitVersion = '';
 

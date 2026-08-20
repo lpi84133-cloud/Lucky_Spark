@@ -6,8 +6,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'bridge/alert_hub.dart';
-import 'bridge/link_probe.dart';
+import 'bridge/notice_bus.dart';
+import 'bridge/link_sense.dart';
 import 'bridge/local_crate.dart';
 import 'bridge/remote_catalog.dart';
 import 'bridge/session_beacon.dart';
@@ -56,7 +56,7 @@ Future<void> main() async {
     ));
   } catch (_) {
     // Firebase / App Check failure is non-fatal: the push subsystem
-    // stays dormant (AlertHub.ignite() also guards with try/catch)
+    // stays dormant (NoticeBus.ignite() also guards with try/catch)
     // and the rest of the boot pipeline continues unaffected.
   }
 
@@ -73,10 +73,10 @@ Future<void> main() async {
   final LocalCrate crate = LocalCrate();
   await crate.hydrate();
 
-  final LinkProbe linkProbe = LinkProbe();
+  final LinkSense linkProbe = LinkSense();
   final SessionBeacon beacon = SessionBeacon();
   final RemoteCatalog catalog = RemoteCatalog(crate);
-  final AlertHub alerts = AlertHub(crate);
+  final NoticeBus alerts = NoticeBus(crate);
 
   runApp(LuckySparkApp(
     crate: crate,

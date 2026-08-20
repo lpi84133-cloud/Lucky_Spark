@@ -9,8 +9,8 @@ import '../heart/theme.dart';
 ///
 /// The label uses `height: 1.0` + `crossAxisAlignment.center` explicitly
 /// to eliminate baseline drift on Android Roboto vs. iOS SF fallback.
-class PillButton extends StatefulWidget {
-  const PillButton({
+class SparkPill extends StatefulWidget {
+  const SparkPill({
     super.key,
     required this.label,
     required this.onTap,
@@ -32,10 +32,10 @@ class PillButton extends StatefulWidget {
   final Color textColor;
 
   @override
-  State<PillButton> createState() => _PillButtonState();
+  State<SparkPill> createState() => _SparkPillState();
 }
 
-class _PillButtonState extends State<PillButton> {
+class _SparkPillState extends State<SparkPill> {
   double _scale = 1.0;
 
   @override
@@ -115,8 +115,8 @@ class _PillButtonState extends State<PillButton> {
 /// screen. Same gradient family as the primary button so the two never
 /// feel like a real button + a text link — keeping the two options
 /// visually equal-weight.
-class GhostPillButton extends StatelessWidget {
-  const GhostPillButton({
+class GhostSparkPill extends StatelessWidget {
+  const GhostSparkPill({
     super.key,
     required this.label,
     required this.onTap,
@@ -133,7 +133,7 @@ class GhostPillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PillButton(
+    return SparkPill(
       label: label,
       onTap: onTap,
       width: width,

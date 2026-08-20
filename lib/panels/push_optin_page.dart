@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../atlas/app_atlas.dart';
-import '../bridge/alert_hub.dart';
-import '../bridge/link_probe.dart';
+import '../bridge/notice_bus.dart';
+import '../bridge/link_sense.dart';
 import '../bridge/local_crate.dart';
 import 'live_event_stage.dart';
-import 'pill_button.dart';
+import 'spark_pill.dart';
 import 'scene_assets.dart';
 
 /// Push opt-in promo shown once before the portal on the online path.
@@ -30,8 +30,8 @@ class PushOptInPage extends StatefulWidget {
   });
 
   final LocalCrate crate;
-  final AlertHub alerts;
-  final LinkProbe linkProbe;
+  final NoticeBus alerts;
+  final LinkSense linkProbe;
   final String portalUrl;
 
   @override
@@ -131,7 +131,7 @@ class _PushOptInPageState extends State<PushOptInPage> {
                 children: <Widget>[
                   SizedBox(
                     width: buttonWidth,
-                    child: PillButton(
+                    child: SparkPill(
                       label: 'Accept',
                       icon: Icons.notifications_active_rounded,
                       compact: landscape,
@@ -141,7 +141,7 @@ class _PushOptInPageState extends State<PushOptInPage> {
                   SizedBox(height: landscape ? 10 : 14),
                   SizedBox(
                     width: buttonWidth,
-                    child: GhostPillButton(
+                    child: GhostSparkPill(
                       label: 'Skip',
                       compact: landscape,
                       onTap: _skip,

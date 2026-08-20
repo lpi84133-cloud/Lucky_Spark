@@ -2,7 +2,7 @@ name: luckysparkgame
 description: "Lucky Spark - neon arcade survival runner with online events."
 publish_to: 'none'
 
-version: 1.0.1+4
+version: 1.0.1+3
 
 environment:
   sdk: ^3.12.2

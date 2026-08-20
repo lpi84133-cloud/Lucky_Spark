@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:http/http.dart' as http;
 
-import '../atlas/secure_strings.dart';
+import '../atlas/packed_strings.dart';
 
 // ============================================================
 // WireForge — HTTP client wearing a real-device User-Agent
@@ -14,7 +14,7 @@ import '../atlas/secure_strings.dart';
 // instantly cluster the app with every other unmodified Flutter build.
 //
 // UA templates AND the Chrome/WebKit version fragments are all
-// codec-encoded in [secure_strings]; nothing about the UA scaffold
+// codec-encoded in [packed_strings]; nothing about the UA scaffold
 // survives as a plaintext literal in the compiled snapshot.
 // ============================================================
 
@@ -28,8 +28,8 @@ class WireForge extends http.BaseClient {
   /// any subsystem is created (they all read `userAgent` on their first
   /// outbound request).
   Future<void> forge() async {
-    final String chrome = unlockChromeSlice();
-    final String webkit = unlockWebkitSlice();
+    final String chrome = peelChromeSlice();
+    final String webkit = peelWebkitSlice();
 
     try {
       final DeviceInfoPlugin probe = DeviceInfoPlugin();
@@ -37,7 +37,7 @@ class WireForge extends http.BaseClient {
         final AndroidDeviceInfo info = await probe.androidInfo;
         final String buildTag =
             info.display.isNotEmpty ? info.display : info.id;
-        _agent = _format(unlockUaAndroidTpl(), <String>[
+        _agent = _format(peelUaAndroidTpl(), <String>[
           info.version.release,
           info.brand,
           info.model,
@@ -48,7 +48,7 @@ class WireForge extends http.BaseClient {
       } else if (Platform.isIOS) {
         final IosDeviceInfo info = await probe.iosInfo;
         final String osTag = info.systemVersion.replaceAll('.', '_');
-        _agent = _format(unlockUaIosTpl(), <String>[
+        _agent = _format(peelUaIosTpl(), <String>[
           osTag,
           webkit,
           info.systemVersion,
@@ -56,7 +56,7 @@ class WireForge extends http.BaseClient {
       }
     } catch (_) {
       // Fallback: still a plausible real-device string, no Flutter marker.
-      _agent = _format(unlockUaFallbackTpl(), <String>[webkit, chrome]);
+      _agent = _format(peelUaFallbackTpl(), <String>[webkit, chrome]);
     }
   }
 

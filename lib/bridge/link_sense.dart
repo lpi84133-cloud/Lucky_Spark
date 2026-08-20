@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
 // ============================================================
-// LinkProbe — connectivity probe
+// LinkSense — connectivity probe
 // ============================================================
 // `isReachable()` does a real DNS lookup so captive portals / limited
 // networks (Wi-Fi is "up" but the internet path is not) are treated as
@@ -20,8 +20,8 @@ const Set<ConnectivityResult> _reachableStates = <ConnectivityResult>{
   ConnectivityResult.other,
 };
 
-class LinkProbe {
-  LinkProbe({Connectivity? connectivity})
+class LinkSense {
+  LinkSense({Connectivity? connectivity})
       : _connectivity = connectivity ?? Connectivity();
 
   final Connectivity _connectivity;

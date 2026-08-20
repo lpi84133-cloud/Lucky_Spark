@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'atlas/app_atlas.dart';
-import 'bridge/alert_hub.dart';
-import 'bridge/link_probe.dart';
+import 'bridge/notice_bus.dart';
+import 'bridge/link_sense.dart';
 import 'bridge/local_crate.dart';
 import 'bridge/remote_catalog.dart';
 import 'bridge/session_beacon.dart';
@@ -24,10 +24,10 @@ class LuckySparkApp extends StatelessWidget {
   });
 
   final LocalCrate crate;
-  final LinkProbe linkProbe;
+  final LinkSense linkProbe;
   final SessionBeacon beacon;
   final RemoteCatalog catalog;
-  final AlertHub alerts;
+  final NoticeBus alerts;
 
   @override
   Widget build(BuildContext context) {

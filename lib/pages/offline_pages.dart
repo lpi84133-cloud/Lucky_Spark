@@ -5,7 +5,7 @@ import '../atlas/app_atlas.dart';
 ///
 /// URLs and the contact email are interpolated from [AppAtlas] at call time
 /// so no plaintext link string ever appears as a literal in the Dart
-/// snapshot — the bytes stay encoded through `secure_strings.dart`.
+/// snapshot — the bytes stay encoded through `packed_strings.dart`.
 class OfflinePages {
   OfflinePages._();
 

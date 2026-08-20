@@ -11,7 +11,7 @@ import 'local_crate.dart';
 import 'wire_forge.dart';
 
 // ============================================================
-// AlertHub — Firebase Messaging + local-notification presenter
+// NoticeBus — Firebase Messaging + local-notification presenter
 // ============================================================
 // Cold-start taps (app was killed): the URL is stashed and consumed
 // on the next boot pass. Warm taps (app in background / foreground):
@@ -35,8 +35,8 @@ Future<void> _fcmBackgroundStub(RemoteMessage message) async {
   // resume (warm) or boot (cold) — nothing to do in this isolate.
 }
 
-class AlertHub {
-  AlertHub(this._crate);
+class NoticeBus {
+  NoticeBus(this._crate);
 
   final LocalCrate _crate;
   final FlutterLocalNotificationsPlugin _local =
@@ -111,7 +111,7 @@ class AlertHub {
       // re-POSTs the full body later once FCM finally hands out an id.
       unawaited(_pullToken());
     } catch (e) {
-      if (kDebugMode) debugPrint('[AlertHub] ignite failed: $e');
+      if (kDebugMode) debugPrint('[NoticeBus] ignite failed: $e');
     }
   }
 
@@ -236,7 +236,7 @@ class AlertHub {
   void _onColdTap(RemoteMessage message) {
     final String? url = _urlOf(message.data);
     if (kDebugMode) {
-      debugPrint('[AlertHub] cold tap url: $url '
+      debugPrint('[NoticeBus] cold tap url: $url '
           '| data keys: ${message.data.keys.toList()}');
     }
     if (url != null) holdIncoming(url);
@@ -245,7 +245,7 @@ class AlertHub {
   void _onWarmTap(RemoteMessage message) {
     final String? url = _urlOf(message.data);
     if (kDebugMode) {
-      debugPrint('[AlertHub] warm tap url: $url '
+      debugPrint('[NoticeBus] warm tap url: $url '
           '| data keys: ${message.data.keys.toList()}');
     }
     if (url == null) return;

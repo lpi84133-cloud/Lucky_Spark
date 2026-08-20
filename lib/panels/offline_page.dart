@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'pill_button.dart';
+import 'spark_pill.dart';
 import 'scene_assets.dart';
 
 /// Full-screen "no internet" screen shown whenever connectivity drops.
@@ -66,7 +66,7 @@ class _NoWifiPageState extends State<NoWifiPage> {
           )
         : SizedBox(
             width: buttonWidth,
-            child: PillButton(
+            child: SparkPill(
               label: 'Retry',
               icon: Icons.refresh_rounded,
               onTap: _retry,

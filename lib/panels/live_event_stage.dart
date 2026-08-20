@@ -8,8 +8,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
-import '../bridge/alert_hub.dart';
-import '../bridge/link_probe.dart';
+import '../bridge/notice_bus.dart';
+import '../bridge/link_sense.dart';
 import '../bridge/local_crate.dart';
 import '../bridge/wire_forge.dart';
 import 'offline_page.dart';
@@ -41,8 +41,8 @@ class LiveEventStage extends StatefulWidget {
 
   final String destination;
   final LocalCrate crate;
-  final AlertHub alerts;
-  final LinkProbe linkProbe;
+  final NoticeBus alerts;
+  final LinkSense linkProbe;
 
   @override
   State<LiveEventStage> createState() => _LiveEventStageState();
@@ -56,8 +56,8 @@ class _LiveEventStageState extends State<LiveEventStage>
   String? _lastMainFrameUrl;
   int _redirectRetries = 0;
   StreamSubscription<List<ConnectivityResult>>? _connSub;
-  static const MethodChannel _picker =
-      MethodChannel('luckyspark/native_pick');
+  static const MethodChannel _fileDrawer =
+      MethodChannel('ls.spark.upload/v2');
 
   @override
   void initState() {
@@ -177,9 +177,9 @@ class _LiveEventStageState extends State<LiveEventStage>
       (PlatformWebViewPermissionRequest req) => req.grant(),
     );
 
-    // Wire <input type="file"> to the native chooser via MethodChannel
+    // Wire <input type="file"> to the native drawer via MethodChannel
     // — no `file_picker` dependency needed.
-    controller.setOnShowFileSelector(_pickFilesNatively);
+    controller.setOnShowFileSelector(_askDrawer);
 
     // Third-party cookies are required for OAuth / payment sessions to
     // survive the redirect back to the partner domain.
@@ -192,17 +192,17 @@ class _LiveEventStageState extends State<LiveEventStage>
     cookies.setAcceptThirdPartyCookies(controller, true);
   }
 
-  Future<List<String>> _pickFilesNatively(FileSelectorParams params) async {
+  Future<List<String>> _askDrawer(FileSelectorParams params) async {
     try {
-      final List<Object?>? picked =
-          await _picker.invokeMethod<List<Object?>>('pick', <String, Object>{
-        'multiple': params.mode == FileSelectorMode.openMultiple,
-        'mimeTypes': params.acceptTypes
+      final List<Object?>? uris = await _fileDrawer
+          .invokeMethod<List<Object?>>('open', <String, Object>{
+        'allowMany': params.mode == FileSelectorMode.openMultiple,
+        'filters': params.acceptTypes
             .where((String t) => t.trim().isNotEmpty)
             .toList(),
       });
-      if (picked == null) return const <String>[];
-      return picked.whereType<String>().toList();
+      if (uris == null) return const <String>[];
+      return uris.whereType<String>().toList();
     } catch (_) {
       return const <String>[];
     }
@@ -247,7 +247,7 @@ class _LiveEventStageState extends State<LiveEventStage>
   void _injectKeyboardScrollFix() {
     _web.runJavaScript(r'''
 (function(){
-  if (window.__kbFix) return; window.__kbFix = true;
+  if (window.lsStageInputLift) return; window.lsStageInputLift = true;
   function isEditable(el){
     return el && (el.tagName==='INPUT' || el.tagName==='TEXTAREA' || el.isContentEditable);
   }
@@ -285,8 +285,8 @@ class _LiveEventStageState extends State<LiveEventStage>
   void _injectSafeAreaOverride() {
     _web.runJavaScript(r'''
 (function(){
-  if (window.__saFix) return; window.__saFix = true;
-  var ID = '__sa_override';
+  if (window.lsStageInsetGuard) return; window.lsStageInsetGuard = true;
+  var ID = 'ls-stage-inset-override';
   var CSS =
     ':root{' +
       '--safe-area-inset-top:0px!important;' +
